@@ -124,14 +124,6 @@ Ces points ont été relevés en relisant le code. Ils sont à traiter avant le 
 
 Méthode : Chrome → DevTools → onglet Lighthouse, mode « Mobile », en navigation privée. Faire 3 passages et garder la médiane. Pour WAVE, utiliser l'extension sur les deux pages.
 
-## Mise en ligne (GitHub Pages)
-
-Le site est déployé automatiquement à chaque `push` sur la branche `main`, grâce au workflow `.github/workflows/static.yml`. Dans **Settings → Pages**, la source doit être réglée sur **GitHub Actions**.
-
-Les versions des actions doivent être compatibles entre elles. Une première version du workflow associait `actions/upload-pages-artifact@v3` à `actions/deploy-pages@v5` et échouait avec l'erreur « No artifacts named "github-pages" were found ». Il faut utiliser une paire cohérente, par exemple `upload-pages-artifact@v5` avec `deploy-pages@v5`, ou `@v4` avec `@v4`.
-
-Alternative sans workflow : **Settings → Pages → Deploy from a branch**, branche `main`, dossier `/ (root)`.
-
 ## Ce que je proposerais à Collector 971
 
 Je proposerais de faire de la page d'accueil une vraie porte d'entrée vers les précommandes. Le message des sorties serait affiché en entier, avec un bouton visible dès l'ouverture sur mobile. Le titre serait posé sur un fond qui garantit sa lisibilité, et les visuels PNG très lourds seraient remplacés par des formats légers (WebP) chargés en priorité. Toutes ces améliorations peuvent se faire dans le thème Shopify existant, sans refonte complète. Leur effet se mesure facilement : il suffit de comparer le taux de clic vers les précommandes et le score Lighthouse avant et après la mise en ligne.
