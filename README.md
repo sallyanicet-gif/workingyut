@@ -1,6 +1,6 @@
 Collector 971 : réinterprétation de la page d'accueil
 
-Projet d'étude non officiel – réinterprétation pédagogique. BUT MMI, parcours A (« En recherche d'alternance »), réalisé par Lévy CINQ-VAL. Ce projet n'est pas affilié à Collector 971. Il ne reprend ni le code ni le logo du site d'origine.
+Projet d'étude non officiel – réinterprétation pédagogique. BUT MMI, parcours A (« En recherche d'alternance »), réalisé par ANICET Neidjah. Ce projet n'est pas affilié à Collector 971. Il ne reprend ni le code ni le logo du site d'origine.
 
 Contexte
 
