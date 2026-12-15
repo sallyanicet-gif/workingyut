@@ -475,6 +475,119 @@ footer .wrap {
   margin-bottom: -34px;
 }
 
+/* ---------- Animations ---------- */
+
+/* Apparition du texte du bandeau au chargement */
+.hero .kick,
+.hero h1,
+.hero p,
+.hero .cta {
+  animation: apparition 0.7s ease-out backwards;
+}
+.hero h1 { animation-delay: 0.1s; }
+.hero p { animation-delay: 0.2s; }
+.hero .cta { animation-delay: 0.3s; }
+
+/* Les cartes arrivent en éventail puis flottent doucement */
+.card {
+  animation:
+    arrivee-carte 0.8s cubic-bezier(0.2, 0.8, 0.2, 1.2) backwards,
+    flotte 4s ease-in-out 0.8s infinite;
+  transition: scale 0.25s ease;
+}
+.c1 { animation-delay: 0.2s, 1s; }
+.c2 { animation-delay: 0.35s, 1.6s; }
+.c3 { animation-delay: 0.5s, 2.2s; }
+.card:hover {
+  scale: 1.08;
+  z-index: 3;
+}
+
+/* Boutons */
+.btn {
+  transition: translate 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 20px rgba(232, 64, 42, 0.35);
+  filter: brightness(1.08);
+}
+
+/* Cartes produits */
+.prod {
+  transition: translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.prod:hover {
+  translate: 0 -6px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+  border-color: var(--acc);
+}
+.vis {
+  overflow: hidden;
+}
+.vis::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  translate: -100% 0;
+  transition: translate 0.6s ease;
+}
+.prod:hover .vis::after {
+  translate: 100% 0;
+}
+
+/* Pastilles des licences et panneaux */
+.brands span,
+.panel {
+  transition: translate 0.25s ease, border-color 0.25s ease;
+}
+.brands span:hover {
+  translate: 0 -3px;
+  border-color: var(--acc);
+}
+.panel:hover {
+  translate: 0 -4px;
+}
+
+/* Point lumineux qui pulse dans le bandeau de précommande */
+.bar::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #fff;
+  vertical-align: middle;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes apparition {
+  from { opacity: 0; translate: 0 20px; }
+}
+@keyframes arrivee-carte {
+  from { opacity: 0; translate: 0 60px; scale: 0.85; }
+}
+@keyframes flotte {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; scale: 1; }
+  50% { opacity: 0.4; scale: 0.7; }
+}
+
+/* Respect du réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Mention obligatoire du projet */
 .mention {
   background: #fff3b0;
